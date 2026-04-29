@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Kostenschätzung Büroausbau Laustraße 3, Stuttgart-Sonnenberg</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #666;
+    --line: #d4d4d4;
+    --accent: #2c3e50;
+    --bg-soft: #f7f7f5;
+    --note: #8a6d00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    margin: 0;
+    padding: 48px 56px;
+    line-height: 1.5;
+    font-size: 14px;
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: var(--accent);
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .meta div strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 32px 0 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  thead th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+  }
+  thead th:nth-child(2),
+  thead th:nth-child(3) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody td:nth-child(2),
+  tbody td:nth-child(3) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  tbody tr:hover {
+    background: var(--bg-soft);
+  }
+  .pos {
+    font-weight: 500;
+  }
+  .note {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #fff4d6;
+    color: var(--note);
+    margin-left: 6px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .badge.bauherr {
+    background: #eef2f7;
+    color: var(--accent);
+  }
+  .scope-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff4d6;
+    border-left: 3px solid var(--note);
+    padding: 10px 16px;
+    margin: 0 0 24px 0;
+    font-size: 13px;
+    color: var(--note);
+  }
+  .scope-label {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  tfoot td {
+    padding: 14px 12px;
+    font-weight: 600;
+    font-size: 15px;
+    border-bottom: none;
+  }
+  tfoot tr.sum-without td {
+    border-top: 2px solid var(--accent);
+  }
+  tfoot tr.sum-with td {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  tfoot td:nth-child(2),
+  tfoot td:nth-child(3) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  tfoot .note {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .summary {
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin-top: 24px;
+    font-size: 13px;
+  }
+  .summary p { margin: 0 0 8px 0; }
+  .summary p:last-child { margin-bottom: 0; }
+  .summary strong { color: var(--accent); }
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .dot {
+    width: 10px; height: 10px; border-radius: 2px;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  @media print {
+    body { padding: 24px; font-size: 12px; }
+    tbody tr:hover { background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Kostenschätzung Büroausbau</div>
+  <h1>Laustraße 3, 70597 Stuttgart-Sonnenberg</h1>
+  <p class="subtitle">Vorlage für die Gesellschafter</p>
+  <div class="meta">
+    <div><strong>Projekt</strong>Büroausbau Laustr. 3</div>
+    <div><strong>Stand</strong>April 2026</div>
+    <div><strong>Erstellt von</strong>Lenic Architekten</div>
+  </div>
+</header>
+
+<div class="scope-note">
+  <span class="scope-label">Hinweis</span>
+  Kostenschätzung ohne Berücksichtigung der Möblierung
+</div>
+
+<h2>Kostenpositionen</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Position</th>
+      <th>Von</th>
+      <th>Bis / Ansatz</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="pos">Glastrennwand (GTW)</td>
+      <td>15.000 €</td>
+      <td>20.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">Küche</td>
+      <td>3.500 €</td>
+      <td>6.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">
+        Teeküchentür
+        <span class="note">in Innenwand</span>
+      </td>
+      <td>1.000 €</td>
+      <td>2.500 €</td>
+    </tr>
+    <tr>
+      <td class="pos">
+        Feste Einbauten
+        <span class="note">Lieferant: Büroform</span>
+      </td>
+      <td>12.000 €</td>
+      <td>18.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">
+        Terrasse
+        <span class="badge bauherr">Kostenübernahme Vermieter</span>
+      </td>
+      <td>3.000 €</td>
+      <td>4.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">Maler</td>
+      <td>2.500 €</td>
+      <td>5.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">Elektro</td>
+      <td>4.500 €</td>
+      <td>6.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">
+        Akustik (HWL Decke)
+      </td>
+      <td>6.000 €</td>
+      <td>15.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">Trockenbau</td>
+      <td>0 €</td>
+      <td>0 €</td>
+    </tr>
+    <tr>
+      <td class="pos">Beleuchtung</td>
+      <td>8.000 €</td>
+      <td>12.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">
+        Lüftung
+        <span class="badge bauherr">Kostenübernahme Vermieter</span>
+      </td>
+      <td>15.000 €</td>
+      <td>20.000 €</td>
+    </tr>
+    <tr>
+      <td class="pos">
+        Planung
+        <span class="note">zzgl. MwSt</span>
+      </td>
+      <td>2.000 €</td>
+      <td>3.000 €</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="sum-without">
+      <td>
+        Summe ohne Lüftung &amp; Terrasse
+        <span class="note">Mieterausbau</span>
+      </td>
+      <td>ca. 55.000 €</td>
+      <td>ca. 88.000 €</td>
+    </tr>
+    <tr class="sum-with">
+      <td>
+        Summe inkl. Lüftung &amp; Terrasse
+        <span class="note">falls Vermieter nicht übernimmt</span>
+      </td>
+      <td>ca. 73.000 €</td>
+      <td>ca. 112.000 €</td>
+    </tr>
+  </tfoot>
+</table>
+
+</body>
+</html>
